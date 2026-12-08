@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pujan Gajera Portfolio</title>
+<meta name="claude:search" content="An engineering portfolio website for an electrical and computer engineering student focused on controls, embedded systems and signal analysis. Visitors filter seven project write-ups, each with its own diagram or chart: a PID line-following robot, a sensor monitoring system, household power data analysis, FPGA state-machine systems, an op-amp circuit and wiring documentation. Sky-blue and white with an animated control-loop diagram, like a personal engineering portfolio site.">
+<meta name="description" content="Pujan Gajera: Electrical and Computer Engineering student at the University of Washington. Controls, embedded systems, FPGA and signal analysis projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a controls engineer's portfolio, precise and confident
+   IDEA a control-system sheet: every project explained as signals moving through blocks
+   PICTURE the robot's closed PID loop drawn large, a token circling setpoint to sensors and back
+   COLOUR white ground, sky #4fb3e8 field, ink #10223a, orange #ff7a1a for the signal; night #0b1726
+   TYPE Outfit 600 for names and titles, Inter for text
+   LAYOUT sky band with name and loop on top; filterable projects, text beside each diagram; phone stacks title, picture, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eef7);--soft:light-dark(#4a5b70,#9fb2c8);--sky:light-dark(#4fb3e8,#14365a);--skyink:light-dark(#0b2540,#e6f3fc);--tint:light-dark(#eef7fd,#10223a);--line:light-dark(#d5e3ee,#24405f);--hot:#ff7a1a;--blk:light-dark(#ffffff,#0f2a47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Inter,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--sky);color:var(--skyink);border-bottom:1px solid color-mix(in srgb,var(--skyink) 15%,transparent)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,16px)}
+nav b{font-family:Outfit,sans-serif;font-size:19px;font-weight:600;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:6px 0}
+nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+</style>
+<nav><div class="wrap"><b>Pujan Gajera</b><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{background:var(--sky);color:var(--skyink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);margin:18px 0 22px;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:0 0 24px;padding:0;list-style:none}
+.facts li{background:color-mix(in srgb,var(--bg) 80%,transparent);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.35}
+.facts strong{display:block;font-family:Outfit,sans-serif;font-size:22px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg)}
+.btn.alt{background:transparent;color:var(--skyink);border:2px solid currentColor}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.loop{background:var(--blk);border-radius:16px;min-height:380px}
+.cap{font-size:14px;margin-top:10px;opacity:.9}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.loop{min-height:320px}}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Controls and embedded systems engineer in training</h1>
+      <p class="lead">I'm an Electrical and Computer Engineering student at the University of Washington. I build machines that sense, decide and move: closed-loop motor control, sensor systems, tested state-machine logic, and data analysis that turns raw signals into answers.</p>
+      <ul class="facts">
+        <li><strong>3.87</strong>GPA, UW ECE</li>
+        <li><strong>7</strong>hardware, circuit and data projects</li>
+        <li><strong>Summer 2027</strong>available full-time, on-site</li>
+      </ul>
+      <div class="btns"><a class="btn" href="#projects">See projects</a><a class="btn alt" href="#contact">Contact me</a></div>
+    </div>
+    <div>
+      <div class="fig loop"><svg id="loop" role="img" aria-label="Closed-loop PID control diagram of the line-following robot"></svg></div>
+      <div class="cap">The line-following robot's control loop: sensors measure where the line is, and the PID controller adjusts both motors many times a second.</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.sec h2{font-size:clamp(32px,4vw,44px);margin-bottom:8px}
+.sec .sub{color:var(--soft);max-width:46em;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.proj{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start;padding:32px 0;border-top:1px solid var(--line)}
+.proj[hidden]{display:none}
+.proj h3{font-size:clamp(24px,2.6vw,30px)}
+.kind{font-size:14px;color:var(--soft);margin:6px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px;padding:0;list-style:none}
+.tags li{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--ink)}
+.proj ul.pts{margin:0;padding-left:20px}
+.proj ul.pts li{margin:6px 0}
+.panel{background:var(--tint);border-radius:14px;padding:18px}
+.panel h4{margin:0 0 12px;font:600 15px/1.3 Inter,sans-serif}
+.panel .note{font-size:14px;color:var(--soft);margin:12px 0 0}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}.proj .panel{order:-1}}
+</style>
+<section class="band sec" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Each project went from idea to a working, tested result: designed, wired or coded, checked in simulation where possible, and then proven on real hardware or real data.</p>
+    <div class="chips" role="group" aria-label="Filter projects">
+      <button class="chip" id="f-all" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" id="f-emb" data-f="emb" aria-pressed="false">Embedded and controls</button>
+      <button class="chip" id="f-fpga" data-f="fpga" aria-pressed="false">Digital logic and FPGA</button>
+      <button class="chip" id="f-data" data-f="data" aria-pressed="false">Signals and data</button>
+      <button class="chip" id="f-ckt" data-f="ckt" aria-pressed="false">Circuits and documentation</button>
+    </div>
+
+    <article class="proj" data-c="emb">
+      <div>
+        <h3>Autonomous line-following robot: embedded motion control</h3>
+        <p class="kind">EE 201 Embedded Systems and Control, final project</p>
+        <ul class="tags"><li>Arduino Mega</li><li>C/C++</li><li>PID control</li><li>KiCad</li><li>Soldering</li></ul>
+        <ul class="pts">
+          <li>Programmed a closed-loop PID motor controller in C/C++ that computes the line's position from a weighted average of 7 photoresistor sensors and sets each DC motor's speed independently, holding the line through turns and curves.</li>
+          <li>Wrote a calibration routine for every sensor so readings stay consistent across different surfaces and lighting.</li>
+          <li>Added an operator tuning interface with 4 potentiometers for base speed and the P, I and D gains, so the robot could be tuned live during test runs without re-uploading code.</li>
+          <li>Assembled and wired the full electro-mechanical system (2 DC motors, an Adafruit motor driver shield, the sensor board and the chassis), hand-soldering motor leads and headers and troubleshooting with a multimeter.</li>
+          <li>Designed the photoresistor and LED sensor PCB in KiCad, from schematic through footprints, GND/VCC copper pours and design rule checks, then exported Gerbers, had the board fabricated and mounted it as the robot's sensing front end.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>How the robot finds the line</h4>
+        <div id="sens"></div>
+        <p class="note">Each sensor gets a weight from −3 to +3. The weighted average of the readings gives the line's position, and the PID controller turns that error into a speed difference between the motors. Example readings shown.</p>
+      </div>
+    </article>
+
+    <article class="proj" data-c="emb">
+      <div>
+        <h3>Microcontroller-based smart environmental monitoring system</h3>
+        <p class="kind">Lab project</p>
+        <ul class="tags"><li>Microcontroller</li><li>C/C++ firmware</li><li>Sensor integration</li><li>Circuit diagrams</li></ul>
+        <ul class="pts">
+          <li>Designed and tested a sensor-based embedded system that collects and processes environmental data from 3 sensors in real time.</li>
+          <li>Developed C/C++ firmware for all 3 sensors to read and process their data, troubleshooting both hardware and software issues along the way.</li>
+          <li>Created 5+ circuit diagrams documenting power, signal, grounding and sensor connections.</li>
+          <li>Applied circuit analysis and hardware-software integration across all 3 sensors to verify that the full system performed as designed.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>System architecture</h4>
+        <div class="fig" style="min-height:260px"><svg id="env" role="img" aria-label="Three sensors feeding a microcontroller running C/C++ firmware, which outputs processed data"></svg></div>
+        <p class="note">Three sensors wired to one microcontroller; the firmware reads each one, processes the values, and reports them in real time.</p>
+      </div>
+    </article>
+
+    <article class="proj" data-c="data">
+      <div>
+        <h3>Household power consumption: signal analysis and prediction</h3>
+        <p class="kind">EE 242 Signals and Systems, final project with Soham</p>
+        <ul class="tags"><li>Python</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li><li>Moving-average filters</li></ul>
+        <ul class="pts">
+          <li>Processed 2,075,259 one-minute power measurements from a real household (UCI dataset, 2006 to 2010), removed 25,979 missing readings (1.25%) and resampled to hourly averages, keeping only hours with at least 45 valid samples.</li>
+          <li>Found that power use peaks at 8 PM (1.90 kW on average) and bottoms out at 4 AM (0.44 kW), and that weekends use 19.2% more power than weekdays.</li>
+          <li>Built and compared 3-, 6- and 24-hour moving-average filters; the 24-hour filter cut signal variation from 0.898 kW to 0.421 kW.</li>
+          <li>Used the filters to predict the next hour's power on an 80/20 train/test split; the 3-hour filter was most accurate, with a mean absolute error of 0.484 kW, 23.5% better than a constant baseline.</li>
+          <li>Flagged 40 unusual days (2.8% of 1,420 valid days) using a mean plus two standard deviations threshold, verified every function with known-answer tests, and analysed the worst prediction failure (a 4.1 kW miss on a sudden evening spike).</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>Average power by hour of day</h4>
+        <div class="fig" style="min-height:240px"><svg id="hour" role="img" aria-label="Average household power by hour, peaking at 8 PM"></svg></div>
+        <h4 style="margin-top:18px">Next-hour prediction error (MAE, kW)</h4>
+        <div id="mae"></div>
+        <p class="note">Real results from the project's analysis of 34,151 valid hours.</p>
+      </div>
+    </article>
+
+    <article class="proj" data-c="fpga">
+      <div>
+        <h3>Real-time LED matrix control system on an FPGA</h3>
+        <p class="kind">EE 271 Digital Circuits, final lab project</p>
+        <ul class="tags"><li>SystemVerilog</li><li>DE1-SoC FPGA</li><li>ModelSim</li><li>Quartus Prime</li></ul>
+        <ul class="pts">
+          <li>Designed a 9-module real-time system in SystemVerilog on a DE1-SoC FPGA that drives a 16x16 RGB LED matrix, running a side-scrolling game with a player-controlled object and scrolling obstacles.</li>
+          <li>Built counter-timed sequential logic on a divided 50 MHz clock that moves the player one row about every 0.2 s and shifts obstacles one column about every 0.3 s, with a 10-bit LFSR placing each new 5-row gap at a random height.</li>
+          <li>Implemented registered collision detection that latches a fault state and freezes all motion, plus a 3-digit BCD counter (000 to 999) on the 7-segment displays.</li>
+          <li>Verified every module with ModelSim testbenches covering boundary conditions, collisions, counter rollover (009 to 010, 099 to 100) and post-fault freeze, then compiled to 249 ALMs and 87 registers and validated on hardware.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>The 16x16 output the logic drives</h4>
+        <div class="fig" style="min-height:300px"><svg id="mat" role="img" aria-label="16 by 16 LED matrix showing the player and two obstacles with gaps"></svg></div>
+        <p class="note">A frame of the matrix: the player (orange) and obstacles (blue), each with a 5-row gap placed by the LFSR.</p>
+      </div>
+    </article>
+
+    <article class="proj" data-c="fpga">
+      <div>
+        <h3>Two-player reaction control system on an FPGA</h3>
+        <p class="kind">EE 271 Digital Circuits, lab project</p>
+        <ul class="tags"><li>SystemVerilog</li><li>Finite state machines</li><li>LFSR</li><li>ModelSim</li></ul>
+        <ul class="pts">
+          <li>Designed a two-player tug-of-war system integrating 9 LED state machines, a 10-bit LFSR, a comparator, two 3-bit score counters, 7-segment score displays and a victory state machine.</li>
+          <li>Synchronized the asynchronous button inputs to prevent metastability, and added edge-detecting input state machines so each press moves the light exactly one step.</li>
+          <li>Built a 10-bit LFSR with feedback taps on bits 9 and 6 as a pseudo-random computer opponent, with difficulty set from the board's switches.</li>
+          <li>Tested every module in ModelSim, including 8 comparator edge cases (0, 511, 512, 1023), then compiled to 83 ALUTs and 28 registers and tested on the board.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>One light, passed between 9 state machines</h4>
+        <div id="tug"></div>
+        <p class="note">Each LED is a 2-state machine. A clean, edge-detected press hands the light to its neighbour; reaching the end triggers the victory state.</p>
+      </div>
+    </article>
+
+    <article class="proj" data-c="ckt">
+      <div>
+        <h3>Op-amp circuit design and Multisim testing</h3>
+        <p class="kind">Electrical Circuits lab project, 7-person team</p>
+        <ul class="tags"><li>Multisim</li><li>Op-amps</li><li>Circuit analysis</li><li>Teamwork</li></ul>
+        <ul class="pts">
+          <li>Designed and analysed an operational amplifier circuit with a 7-member team, applying circuit analysis to predict its behaviour before building it.</li>
+          <li>Built and simulated the circuit in Multisim and compared 10 simulated outputs against our hand calculations to verify accuracy.</li>
+          <li>Troubleshot discrepancies between theory and simulation, analysed 12 data points, and refined the design until the results matched theory.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>Design and verification loop</h4>
+        <div id="opamp"></div>
+      </div>
+    </article>
+
+    <article class="proj" data-c="ckt">
+      <div>
+        <h3>Wiring diagrams and engineering documentation</h3>
+        <p class="kind">College project</p>
+        <ul class="tags"><li>TinkerCAD</li><li>Wiring schematics</li><li>Documentation</li></ul>
+        <ul class="pts">
+          <li>Drew TinkerCAD wiring schematics documenting power, signal and component connections, making the build and test process easier to follow.</li>
+          <li>Organized 16 wire connections, grounding points and power distribution routes into clear electrical layouts.</li>
+          <li>Applied the same documentation practices across 3 electrical projects to support design, testing and troubleshooting.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>What the documentation covers</h4>
+        <div id="docs"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.skills{background:var(--tint)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.card{background:var(--bg);border-radius:14px;padding:20px;border:1px solid var(--line)}
+.card h3{font-size:20px;margin-bottom:10px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:4px 0}
+</style>
+<section class="band sec skills" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">Tools I've used on real projects, grouped the way an engineering team works.</p>
+    <div class="grid3">
+      <div class="card"><h3>Controls and embedded</h3><ul><li>PID closed-loop control</li><li>Finite state machines</li><li>Arduino and microcontrollers (C/C++)</li><li>Sensor calibration and integration</li><li>DC motor drivers</li></ul></div>
+      <div class="card"><h3>Electrical and hands-on</h3><ul><li>Wiring and electro-mechanical assembly</li><li>Soldering</li><li>Troubleshooting with multimeters and oscilloscopes</li><li>Circuit design and analysis, op-amps</li></ul></div>
+      <div class="card"><h3>Design and simulation</h3><ul><li>AutoCAD, TinkerCAD</li><li>KiCad: schematic, PCB layout, DRC, Gerbers</li><li>Multisim, LTspice</li><li>Quartus Prime, ModelSim</li></ul></div>
+      <div class="card"><h3>Programming and data</h3><ul><li>C and C++</li><li>Python: pandas, NumPy, Matplotlib</li><li>MATLAB, Java</li><li>SystemVerilog</li><li>Linux/Unix</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.item{padding:14px 0;border-top:1px solid var(--line)}
+.item h3{font-size:20px}
+.item .meta{color:var(--soft);font-size:15px;margin:4px 0 6px}
+.item p{margin:0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="education">
+  <div class="wrap two">
+    <div>
+      <h2>Education</h2>
+      <div class="item"><h3>University of Washington, Seattle</h3><div class="meta">B.S. Electrical and Computer Engineering · Expected June 2028</div><p>GPA 3.87 / 4.00</p></div>
+      <div class="item"><h3>Highline College, Des Moines, WA</h3><div class="meta">A.S. Electrical and Computer Engineering · 2024 to 2026</div><p>GPA 3.87 / 4.00</p></div>
+    </div>
+    <div>
+      <h2>Experience</h2>
+      <div class="item"><h3>Sales Floor Manager, JD Sports</h3><div class="meta">Seattle, WA · Nov 2024 to present</div><p>Lead daily store operations, including scheduling, stock tracking and floor coverage, and trained 20+ new team members on store procedures and POS systems.</p></div>
+      <div class="item"><h3>Passenger Service Agent, Swissport</h3><div class="meta">Seattle, WA · Jul to Sep 2024</div><p>Processed 50 to 60 passenger check-ins per shift and coordinated with 8 airline crews per shift to keep boarding on schedule.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--sky);color:var(--skyink)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.contact h2{font-size:clamp(32px,4vw,44px)}
+.contact p{margin:10px 0 0;max-width:36em}
+.clist{display:grid;gap:8px;font-weight:500}
+.clist a{text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
+@media(max-width:700px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's build something</h2>
+      <p>I'm looking for a Summer 2027 internship in controls, embedded systems or hardware engineering, and I'm available full-time and on-site.</p>
+    </div>
+    <div class="clist">
+      <span>Email: <a href="mailto:pujang0310@gmail.com">pujang0310@gmail.com</a></span>
+      <span>LinkedIn: <a href="https://www.linkedin.com/in/pujan-gajera-932380273">pujan-gajera-932380273</a></span>
+    </div>
+  </div>
+</section>
+<footer>Pujan Gajera · Electrical and Computer Engineering, University of Washington</footer>
+
+<style>
+.srow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.srow .bar{height:90px;background:var(--bg);border-radius:6px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.srow .bar i{position:absolute;left:0;right:0;bottom:0;background:var(--sky)}
+.srow .bar.on i{background:var(--hot)}
+.srow small{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.srow b{display:block;font-size:14px}
+.track{position:relative;height:30px;margin-top:12px;background:var(--bg);border-radius:6px;border:1px solid var(--line)}
+.track .ln{position:absolute;top:4px;bottom:4px;width:10px;margin-left:-5px;border-radius:3px;background:var(--ink)}
+.track .mid{position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--soft)}
+.pos{font-size:14px;margin-top:8px}
+.leds{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:center}
+.leds span{aspect-ratio:1;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.leds span.on{background:var(--hot);border-color:var(--hot);box-shadow:0 0 0 4px color-mix(in srgb,var(--hot) 25%,transparent)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:8px}
+.mrow{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.mrow .t{height:16px;background:var(--bg);border-radius:4px;overflow:hidden}
+.mrow .t i{display:block;height:100%;background:var(--sky)}
+.mrow.best .t i{background:var(--hot)}
+.mrow .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:10px;padding:10px 12px;border:1px solid var(--line)}
+.steps b{display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:var(--sky);color:var(--skyink);font-family:Outfit,sans-serif}
+.steps li.hot b{background:var(--hot);color:#fff}
+.steps span{font-size:15px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.dgrid div{background:var(--bg);border-radius:10px;padding:12px;border:1px solid var(--line);font-size:14px;line-height:1.35}
+.dgrid strong{display:block;font-family:Outfit,sans-serif;font-size:28px;font-weight:600}
+</style>
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* project filter */
+const chips=[...document.querySelectorAll('.chip')], projs=[...document.querySelectorAll('.proj')];
+chips.forEach(c=>c.addEventListener('click',()=>{const f=c.dataset.f;
+  chips.forEach(x=>x.setAttribute('aria-pressed',String(x===c)));
+  projs.forEach(p=>p.hidden=!(f==='all'||p.dataset.c===f));}));
+
+/* sensor array */
+const W8=[-3,-2,-1,0,1,2,3], R=[5,8,22,61,94,47,9];
+const sum=R.reduce((a,b)=>a+b,0), pos=R.reduce((a,r,i)=>a+r*W8[i],0)/sum;
+$('sens').innerHTML='<div class="srow">'+R.map((r,i)=>`<div><div class="bar${r>40?' on':''}"><i style="height:${r}%"></i></div><b>${r}</b><small>w ${W8[i]>0?'+':''}${W8[i]}</small></div>`).join('')+'</div>'+
+ `<div class="track"><div class="mid"></div><div class="ln" style="left:${(pos+3)/6*100}%"></div></div>`+
+ `<div class="pos">Line position = ${pos.toFixed(2)} (right of centre), so the controller speeds up the left motor to steer back.</div>`;
+
+/* tug of war */
+const led=[0,0,0,0,0,0,1,0,0];
+$('tug').innerHTML='<div class="leds">'+led.map(o=>`<span class="${o?'on':''}"></span>`).join('')+'</div><div class="ends"><span>Player 1 wins</span><span>Computer wins</span></div>';
+
+/* MAE rows: project results */
+const mae=[["Baseline",.633],["3-hour",.484],["6-hour",.566],["24-hour",.558]], mx=.7;
+$('mae').innerHTML=mae.map(([n,v])=>`<div class="mrow${n==='3-hour'?' best':''}"><span>${n}</span><span class="t"><i style="width:${v/mx*100}%"></i></span><span class="v">${v.toFixed(3)}</span></div>`).join('');
+
+/* op-amp steps */
+const st=[["Analyse","Predict the op-amp circuit's behaviour with hand calculations as a 7-person team."],["Simulate","Build the circuit in Multisim and record 10 simulated outputs."],["Compare","Check each output against theory and find where they disagree."],["Refine","Troubleshoot with 12 data points and adjust the design until results match."]];
+$('opamp').innerHTML='<ol class="steps">'+st.map((s,i)=>`<li class="${i===3?'hot':''}"><b>${i+1}</b><span><strong>${s[0]}.</strong> ${s[1]}</span></li>`).join('')+'</ol>';
+
+/* documentation tiles */
+const dt=[["16","wire connections organized"],["3","projects documented"],["4","kinds of connection: power, signal, ground, component"]];
+$('docs').innerHTML='<div class="dgrid">'+dt.map(d=>`<div><strong>${d[0]}</strong>${d[1]}</div>`).join('')+'</div>';
+
+/* hourly power chart: real hourly means from the project */
+const HP=[.659,.539,.481,.445,.444,.454,.792,1.502,1.461,1.332,1.261,1.246,1.207,1.145,1.083,.991,.949,1.054,1.326,1.733,1.899,1.878,1.413,.902];
+const hs=$('hour');
+const drawH=()=>{const W=hs.clientWidth,H=hs.clientHeight,ml=34,mr=12,mt=26,mb=26,iw=W-ml-mr,ih=H-mt-mb,ymax=2;
+ const x=i=>ml+i/23*iw,y=v=>mt+ih-v/ymax*ih;
+ let h='';
+ [0,1,2].forEach(v=>h+=`<line x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${ml-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--soft)">${v}</text>`);
+ const tk=W<520?[0,6,12,18,23]:[0,3,6,9,12,15,18,21,23];
+ const lab=i=>i===0?'12a':i===12?'12p':i<12?i+'a':(i-12)+'p';
+ tk.forEach(i=>h+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--soft)">${lab(i)}</text>`);
+ const pts=HP.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+ h+=`<polygon points="${ml},${y(0)} ${pts} ${x(23)},${y(0)}" fill="color-mix(in srgb,var(--sky) 45%,transparent)"/>`;
+ h+=`<polyline points="${pts}" fill="none" stroke="var(--sky)" stroke-width="2.5"/>`;
+ h+=`<circle cx="${x(20)}" cy="${y(HP[20])}" r="5" fill="var(--hot)"/><text x="${x(20)-8}" y="${y(HP[20])-10}" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">Peak 8 PM, 1.90 kW</text>`;
+ h+=`<text x="${ml}" y="14" font-size="12" fill="var(--soft)">kW</text>`;
+ hs.innerHTML=h;};
+const roH=new ResizeObserver(drawH);roH.observe(hs);
+
+/* environmental system diagram */
+const es=$('env');
+const drawE=()=>{const W=es.clientWidth,H=es.clientHeight,n=W<520,bw=n?W*.3:W*.26,bh=44,gx=n?10:20;
+ const sx=gx,mx2=(W-bw)/2,ox=W-gx-bw,ys=[H*.2,H*.5,H*.8];
+ let h=`<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>`;
+ ys.forEach((yy,i)=>{h+=`<line x1="${sx+bw}" y1="${yy}" x2="${mx2-2}" y2="${H/2}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah2)"/>`;});
+ h+=`<line x1="${mx2+bw}" y1="${H/2}" x2="${ox-2}" y2="${H/2}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah2)"/>`;
+ ys.forEach((yy,i)=>h+=`<rect x="${sx}" y="${yy-bh/2}" width="${bw}" height="${bh}" rx="10" fill="var(--bg)" stroke="var(--sky)" stroke-width="2"/><text x="${sx+bw/2}" y="${yy+5}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Sensor ${i+1}</text>`);
+ const mh=n?78:90;
+ h+=`<rect x="${mx2}" y="${H/2-mh/2}" width="${bw}" height="${mh}" rx="12" fill="var(--bg)" stroke="var(--hot)" stroke-width="2.5"/><text x="${mx2+bw/2}" y="${H/2-4}" text-anchor="middle" font-size="${n?13:15}" font-weight="600" fill="var(--ink)">Micro-</text><text x="${mx2+bw/2}" y="${H/2+13}" text-anchor="middle" font-size="${n?13:15}" font-weight="600" fill="var(--ink)">controller</text><text x="${mx2+bw/2}" y="${H/2+31}" text-anchor="middle" font-size="12" fill="var(--soft)">C/C++</text>`;
+ h+=`<rect x="${ox}" y="${H/2-bh/2-6}" width="${bw}" height="${bh+12}" rx="10" fill="var(--bg)" stroke="var(--sky)" stroke-width="2"/><text x="${ox+bw/2}" y="${H/2-1}" text-anchor="middle" font-size="${n?13:14}" font-weight="600" fill="var(--ink)">Real-time</text><text x="${ox+bw/2}" y="${H/2+16}" text-anchor="middle" font-size="${n?13:14}" font-weight="600" fill="var(--ink)">data</text>`;
+ es.innerHTML=h;};
+const roE=new ResizeObserver(drawE);roE.observe(es);
+
+/* LED matrix */
+const m=$('mat');
+const pipes=[{c:7,g:3},{c:8,g:3},{c:13,g:8},{c:14,g:8}], bird={c:3,r:6};
+const drawM=()=>{const W=m.clientWidth,H=m.clientHeight,s=Math.min(W,H)/16,ox=(W-s*16)/2,oy=(H-s*16)/2;let h='';
+ for(let r=0;r<16;r++)for(let c=0;c<16;c++){let f='var(--line)';
+  if(pipes.some(p=>p.c===c&&(r<p.g||r>=p.g+5)))f='var(--sky)';
+  if(c===bird.c&&r===bird.r)f='var(--hot)';
+  h+=`<circle cx="${ox+c*s+s/2}" cy="${oy+r*s+s/2}" r="${s*.38}" fill="${f}"/>`;}
+ m.innerHTML=h;};
+const roM=new ResizeObserver(drawM);roM.observe(m);
+
+/* hero control loop */
+const L=$('loop');
+const drawL=()=>{const W=L.clientWidth,H=L.clientHeight,narrow=W<520;
+ const bw=narrow?W*.36:W*.25,bh=narrow?52:60,y1=H*.3,y2=H*.74,pad=narrow?14:24;
+ const xs=[pad,(W-bw)/2,W-pad-bw];
+ const top=[["PID controller","Arduino, C/C++"],["Motor driver","2 DC motors"],["Robot on track","chassis + wheels"]];
+ const blk=(x,y,t,s,hot)=>`<rect x="${x}" y="${y-bh/2}" width="${bw}" height="${bh}" rx="10" fill="var(--tint)" stroke="${hot?'var(--hot)':'var(--sky)'}" stroke-width="2"/><text x="${x+bw/2}" y="${y-3}" text-anchor="middle" font-size="${narrow?13:15}" font-weight="600" fill="var(--ink)">${t}</text><text x="${x+bw/2}" y="${y+15}" text-anchor="middle" font-size="13" fill="var(--soft)">${s}</text>`;
+ const sx=xs[2]+bw/2, fx=xs[0]+bw/2;
+ const path=`M${fx} ${y1} H${sx} V${y2} H${fx} Z`;
+ let h=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>`;
+ h+=`<path id="lp" d="${path}" fill="none" stroke="none"/><circle id="tok" r="7" fill="var(--hot)"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#lp"/></animateMotion></circle>`;
+ const ar=(a,b,c,d,head=true)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--ink)" stroke-width="2"${head?' marker-end="url(#ah)"':''}/>`;
+ h+=ar(xs[0]+bw,y1,xs[1]-2,y1)+ar(xs[1]+bw,y1,xs[2]-2,y1)+ar(sx,y1+bh/2,sx,y2-bh/2-2)+ar(xs[2],y2,xs[1]+bw+2,y2)+ar(xs[1],y2,fx,y2,false)+ar(fx,y2,fx,y1+bh/2+2);
+ top.forEach((b,i)=>h+=blk(xs[i],y1,b[0],b[1],i===0));
+ h+=blk(xs[2],y2,"7 light sensors","custom KiCad PCB")+blk(xs[1],y2,"Line position","weighted average");
+ h+=`<text x="${fx+8}" y="${(y1+y2)/2+4}" font-size="13" fill="var(--soft)">error</text>`;
+ h+=`<text x="${W/2}" y="${narrow?24:30}" text-anchor="middle" font-size="${narrow?14:16}" font-weight="600" fill="var(--ink)">Closed-loop PID control</text>`;
+ L.innerHTML=h;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){const c=$('tok');c.innerHTML='';c.setAttribute('cx',fx);c.setAttribute('cy',(y1+y2)/2);}
+};
+const roL=new ResizeObserver(drawL);roL.observe(L);
+}
+</script>
+</body>
+</html>
